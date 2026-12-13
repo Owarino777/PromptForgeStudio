@@ -162,16 +162,12 @@ export default function App() {
   const activeChapterRef = useRef(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeChapter, setActiveChapter] = useState(0);
-  const [maskSupported, setMaskSupported] = useState(true);
+  const [maskSupported] = useState(() =>
+    typeof CSS !== 'undefined' &&
+    (CSS.supports('mask-image: radial-gradient(circle, #000 0%, transparent 100%)') ||
+      CSS.supports('-webkit-mask-image: radial-gradient(circle, #000 0%, transparent 100%)')),
+  );
   const reducedMotion = useReducedMotion();
-
-  useEffect(() => {
-    const hasMaskSupport =
-      typeof CSS !== 'undefined' &&
-      (CSS.supports('mask-image: radial-gradient(circle, #000 0%, transparent 100%)') ||
-        CSS.supports('-webkit-mask-image: radial-gradient(circle, #000 0%, transparent 100%)'));
-    setMaskSupported(hasMaskSupport);
-  }, []);
 
   useEffect(() => {
     const heroElement = heroRef.current;
